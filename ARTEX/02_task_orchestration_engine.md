@@ -569,7 +569,7 @@ sequenceDiagram
     P->>G: create intent "enumerate subdomains"
 
     Note over W: worker #1 claims
-    W->>G: claim intent (open→running)
+    W->>G: claim intent (open to running)
     W->>G: write facts (subdomains, ports)
     W->>G: set intent done
 
@@ -578,11 +578,13 @@ sequenceDiagram
     P->>G: read graph + trigger "intent #7 done"
     G-->>P: new facts
     P->>G: create intents "test login", "scan API"
+
     Note over W: workers #2 and #3 claim the new intents
-    ...
-    P->>G: all goals met
+
+    Note over P,G: Planner continues processing until all goals are met
+    P->>G: verify all goals met
     P-->>E: met=true
-    E->>E: cancel exec, set status=done
+    E->>E: cancel execution, set status=done
 ```
 
 ### The state-making decisions, one file at a time
